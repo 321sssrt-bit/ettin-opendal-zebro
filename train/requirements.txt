@@ -1,0 +1,8 @@
+torch>=2.2.0
+transformers>=4.48.0
+onnx>=1.16.0
+onnxruntime>=1.19.0
+tokenizers>=0.20.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+pylance>=0.16.0

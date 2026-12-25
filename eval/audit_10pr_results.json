@@ -1,0 +1,571 @@
+{
+  "sampling": {
+    "pool": "Prospective unseen labeled PRs across Track B (#9915-#10019), Live Refactor (#10020-#10084), and Track C (#10085-#10141)",
+    "pool_size": 119,
+    "seed": 42,
+    "sampled_pr_numbers": [
+      9922,
+      9952,
+      9953,
+      9958,
+      10005,
+      10011,
+      10015,
+      10087,
+      10092,
+      10101
+    ],
+    "policy_reference": "https://github.com/apache/opendal/blob/main/.github/LABELS.md",
+    "protocol": "Ground-truth labels were audited blind to model predictions and live workflow labels, using PR titles, descriptions, file lists, and diff excerpts against .github/LABELS.md."
+  },
+  "results": [
+    {
+      "tier": "32m",
+      "vs_manual_audit": {
+        "components": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": "10/10"
+        },
+        "pr_category_acc": "7/10",
+        "breaking_change_fp": "0/10",
+        "breaking_change_errors": "0/10"
+      },
+      "vs_live_github_labels": {
+        "components": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "exact_match": "9/10"
+        },
+        "pr_category_acc": "7/10"
+      },
+      "per_pr": [
+        {
+          "number": 9922,
+          "title": "ci: Match discussion threads by archive subject and GitHub URL",
+          "audit_gt": {
+            "category": "ci",
+            "components": [],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "ci",
+            "components": []
+          },
+          "prediction": {
+            "category": "ci",
+            "category_confidence": 0.99,
+            "components": [],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9952,
+          "title": "fix(core): release the active read before seeking from the end",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "core"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "core"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9902,
+            "components": [
+              "core"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9953,
+          "title": "fix(services/azure-common): omit credentials from AzureStorageConfig debug output",
+          "audit_gt": {
+            "category": "fix",
+            "components": [],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "core"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.997,
+            "components": [],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9958,
+          "title": "fix(services/webdav): return no entries when listing a file as a directory",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9955,
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10005,
+          "title": "fix(bindings/c,go): expose concurrency when creating a deleter",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9537,
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10011,
+          "title": "fix(integrations/dav-server): keep the destination when an overwriting MOVE fails",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "integrations/dav-server"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "integrations/dav-server"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9957,
+            "components": [
+              "integrations/dav-server"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10015,
+          "title": "fix(integrations/object_store): buffer small writes to the minimum part size",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "integrations/object_store"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "integrations/object_store"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9947,
+            "components": [
+              "integrations/object_store"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10087,
+          "title": "fix(bindings/zig): expose read options through Operator.readWith",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9695,
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10092,
+          "title": "fix(bindings/zig): expose streaming reads and seeks with ReaderOptions",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.939,
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10101,
+          "title": "fix(services/webdav): keep the target directory when copying or renaming a file onto it",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.994,
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change_auto": false
+          }
+        }
+      ]
+    },
+    {
+      "tier": "17m",
+      "vs_manual_audit": {
+        "components": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "exact_match": "10/10"
+        },
+        "pr_category_acc": "7/10",
+        "breaking_change_fp": "0/10",
+        "breaking_change_errors": "0/10"
+      },
+      "vs_live_github_labels": {
+        "components": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9474,
+          "exact_match": "9/10"
+        },
+        "pr_category_acc": "7/10"
+      },
+      "per_pr": [
+        {
+          "number": 9922,
+          "title": "ci: Match discussion threads by archive subject and GitHub URL",
+          "audit_gt": {
+            "category": "ci",
+            "components": [],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "ci",
+            "components": []
+          },
+          "prediction": {
+            "category": "ci",
+            "category_confidence": 0.99,
+            "components": [],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9952,
+          "title": "fix(core): release the active read before seeking from the end",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "core"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "core"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9976,
+            "components": [
+              "core"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9953,
+          "title": "fix(services/azure-common): omit credentials from AzureStorageConfig debug output",
+          "audit_gt": {
+            "category": "fix",
+            "components": [],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "core"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9978,
+            "components": [],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 9958,
+          "title": "fix(services/webdav): return no entries when listing a file as a directory",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9931,
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10005,
+          "title": "fix(bindings/c,go): expose concurrency when creating a deleter",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9971,
+            "components": [
+              "bindings/c",
+              "bindings/go"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10011,
+          "title": "fix(integrations/dav-server): keep the destination when an overwriting MOVE fails",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "integrations/dav-server"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "integrations/dav-server"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9962,
+            "components": [
+              "integrations/dav-server"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10015,
+          "title": "fix(integrations/object_store): buffer small writes to the minimum part size",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "integrations/object_store"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "integrations/object_store"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9926,
+            "components": [
+              "integrations/object_store"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10087,
+          "title": "fix(bindings/zig): expose read options through Operator.readWith",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9895,
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10092,
+          "title": "fix(bindings/zig): expose streaming reads and seeks with ReaderOptions",
+          "audit_gt": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "feat",
+            "components": [
+              "bindings/zig"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9818,
+            "components": [
+              "bindings/zig"
+            ],
+            "breaking_change_auto": false
+          }
+        },
+        {
+          "number": 10101,
+          "title": "fix(services/webdav): keep the target directory when copying or renaming a file onto it",
+          "audit_gt": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change": false
+          },
+          "live_github": {
+            "category": "fix",
+            "components": [
+              "services/webdav"
+            ]
+          },
+          "prediction": {
+            "category": "fix",
+            "category_confidence": 0.9938,
+            "components": [
+              "services/webdav"
+            ],
+            "breaking_change_auto": false
+          }
+        }
+      ]
+    }
+  ]
+}

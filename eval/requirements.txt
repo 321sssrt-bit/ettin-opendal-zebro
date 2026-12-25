@@ -1,0 +1,4 @@
+matplotlib>=3.8.0
+scikit-learn>=1.4.0
+# Optional (only needed to score Track A 280 / Strict 166 from Hugging Face opendal/github-labels test.lance):
+# pylance>=0.16.0

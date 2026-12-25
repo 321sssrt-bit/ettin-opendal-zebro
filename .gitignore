@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+checkpoints/
+export/
+artifacts/
+*.onnx
+*.pt
+*.npz
+*.lance
+.DS_Store

@@ -1,0 +1,112 @@
+{
+  "sampling": {
+    "pool": "Prospective unseen labeled PRs across Track B (#9915-#10019), Live Refactor (#10020-#10084), and Track C (#10085-#10141)",
+    "pool_size": 119,
+    "seed": 42,
+    "sampled_pr_numbers": [9922, 9952, 9953, 9958, 10005, 10011, 10015, 10087, 10092, 10101],
+    "policy_reference": "https://github.com/apache/opendal/blob/main/.github/LABELS.md",
+    "protocol": "Ground-truth labels were audited blind to model predictions and live workflow labels, using PR titles, descriptions, file lists, and diff excerpts against .github/LABELS.md."
+  },
+  "items": [
+    {
+      "number": 9922,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/9922",
+      "title": "ci: Match discussion threads by archive subject and GitHub URL",
+      "category": "ci",
+      "components": [],
+      "breaking_change": false,
+      "rationale": "Modifies only .github/workflows/discussion-thread-link.yml; generic CI workflow fix with no catalog component."
+    },
+    {
+      "number": 9952,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/9952",
+      "title": "fix(core): release the active read before seeking from the end",
+      "category": "fix",
+      "components": ["core"],
+      "breaking_change": false,
+      "rationale": "Fixes FuturesAsyncReader deadlock with ConcurrentLimitLayer; layers map to core per LABELS.md. fs is only an incidental test fixture."
+    },
+    {
+      "number": 9953,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/9953",
+      "title": "fix(services/azure-common): omit credentials from AzureStorageConfig debug output",
+      "category": "fix",
+      "components": [],
+      "breaking_change": false,
+      "rationale": "Security fix in core/services/azure-common/src/lib.rs. azure-common is not a catalogued component; body states azblob/azdls/azfile already omit these fields, so omitted per LABELS.md."
+    },
+    {
+      "number": 9958,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/9958",
+      "title": "fix(services/webdav): return no entries when listing a file as a directory",
+      "category": "fix",
+      "components": ["services/webdav"],
+      "breaking_change": false,
+      "rationale": "Bugfix in core/services/webdav/src/lister.rs; fs is mentioned only as a comparison baseline."
+    },
+    {
+      "number": 10005,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/10005",
+      "title": "fix(bindings/c,go): expose concurrency when creating a deleter",
+      "category": "feat",
+      "components": ["bindings/c", "bindings/go"],
+      "breaking_change": false,
+      "rationale": "Adds new public DeleterOptions.concurrent APIs to C and Go bindings (substantive purpose is feat despite fix: title prefix per LABELS.md)."
+    },
+    {
+      "number": 10011,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/10011",
+      "title": "fix(integrations/dav-server): keep the destination when an overwriting MOVE fails",
+      "category": "fix",
+      "components": ["integrations/dav-server"],
+      "breaking_change": false,
+      "rationale": "Bugfix in integrations/dav-server/src/fs.rs; Memory and S3 are mentioned only as example backends."
+    },
+    {
+      "number": 10015,
+      "window": "track_b",
+      "url": "https://github.com/apache/opendal/pull/10015",
+      "title": "fix(integrations/object_store): buffer small writes to the minimum part size",
+      "category": "fix",
+      "components": ["integrations/object_store"],
+      "breaking_change": false,
+      "rationale": "Bugfix in integrations/object_store/src/service/mod.rs; S3 is mentioned only as an example wrapped store."
+    },
+    {
+      "number": 10087,
+      "window": "track_c",
+      "url": "https://github.com/apache/opendal/pull/10087",
+      "title": "fix(bindings/zig): expose read options through Operator.readWith",
+      "category": "feat",
+      "components": ["bindings/zig"],
+      "breaking_change": false,
+      "rationale": "Adds new additive Zig API Operator.readWith (substantive purpose is feat despite fix: title prefix per LABELS.md); memory is only a test backend."
+    },
+    {
+      "number": 10092,
+      "window": "track_c",
+      "url": "https://github.com/apache/opendal/pull/10092",
+      "title": "fix(bindings/zig): expose streaming reads and seeks with ReaderOptions",
+      "category": "feat",
+      "components": ["bindings/zig"],
+      "breaking_change": false,
+      "rationale": "Adds new additive Zig APIs Operator.reader and Operator.readerWith (substantive purpose is feat despite fix: title prefix per LABELS.md)."
+    },
+    {
+      "number": 10101,
+      "window": "track_c",
+      "url": "https://github.com/apache/opendal/pull/10101",
+      "title": "fix(services/webdav): keep the target directory when copying or renaming a file onto it",
+      "category": "fix",
+      "components": ["services/webdav"],
+      "breaking_change": false,
+      "rationale": "Post-#10064 bugfix in rust/services/webdav/src/core.rs with webdav-gated behavior tests in rust/opendal/tests/behavior/."
+    }
+  ]
+}
